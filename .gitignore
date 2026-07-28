@@ -1,0 +1,27 @@
+# Personal data - never committed. See data/README.md for why.
+data/*
+!data/README.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local data stores
+*.db
+*.sqlite
+*.sqlite3
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
