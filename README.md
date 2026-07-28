@@ -43,25 +43,25 @@ Details: [docs/agent-2-lob.md](docs/agent-2-lob.md)
 
 ```mermaid
 flowchart TD
-    A[LinkedIn 1st-degree network\n7,300+ connections] --> B[Filter\ntitles + industries + DACH]
-    B --> C[Agent 1\ntechnical titles]
-    B --> D[Agent 2\nLoB at tech companies]
-    D -->|dedup on LinkedIn URL| C
+    A["LinkedIn 1st-degree network<br/>7,300+ connections"] --> B["Filter<br/>titles + industries + DACH"]
+    B --> C["Agent 1<br/>technical titles"]
+    B --> D["Agent 2<br/>LoB at tech companies"]
+    D -->|"dedup on LinkedIn URL"| C
 
-    C --> E[Lusha enrichment]
+    C --> E["Lusha enrichment"]
     D --> E
-    E --> F[(Supabase\nEU region, RLS)]
+    E --> F[("Supabase<br/>EU region, RLS")]
 
-    F --> G{Suppression check\nHubSpot: customers,\nopen opps, partners}
-    G -->|suppressed| H[Excluded]
-    G -->|clear| I{Tiering\nC-suite = Tier 1\nalways manual}
+    F --> G{"Suppression check<br/>HubSpot: customers,<br/>open opps, partners"}
+    G -->|suppressed| H["Excluded"]
+    G -->|clear| I{"Tiering<br/>C-suite = Tier 1<br/>always manual"}
 
-    I -->|Tier 1| J[Manual outreach\nby me]
-    I -->|Tier 2| K[Automated LinkedIn\nsequence, rate-limited]
-    I -->|Agent 2 contacts| L[Drafted intro requests\nsent manually by me]
+    I -->|Tier 1| J["Manual outreach<br/>by me"]
+    I -->|Tier 2| K["Automated LinkedIn<br/>sequence, rate-limited"]
+    I -->|"Agent 2 contacts"| L["Drafted intro requests<br/>sent manually by me"]
 
-    K -->|reply| M[Slack notification\nexit automation]
-    J --> N[HubSpot\nactivity + pipeline]
+    K -->|reply| M["Slack notification<br/>exit automation"]
+    J --> N["HubSpot<br/>activity + pipeline"]
     M --> N
     L --> N
 ```
